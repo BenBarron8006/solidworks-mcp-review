@@ -1,0 +1,65 @@
+{
+  "id": "t2_08_angled_face_aux",
+  "tier": 2,
+  "title": "Angled face needing an auxiliary view",
+  "description": "80 x 50 x 50 block with the top right corner cut at 30 deg from horizontal, starting 40 mm from the right end, and a 10 mm hole through, square to the angled face and centred on it.",
+  "spec": {
+    "schema": "solidworks-mcp/part-spec@1",
+    "name": "t2_08_angled_face_aux",
+    "description": "80 x 50 x 50 block with the top right corner cut at 30 deg from horizontal, starting 40 mm from the right end, and a 10 mm hole through, square to the angled face and centred on it.",
+    "units": "mm",
+    "datum": "bbox_min",
+    "tolerance": {"linear": 0.2, "position": 0.4, "angular": 0.5},
+    "material": "6061-T6 (SS)",
+    "envelope": {"size": [80, 50, 50]},
+    "features": [
+      {
+        "id": "H1",
+        "type": "hole",
+        "diameter": 10,
+        "depth": "thru",
+        "axis": [0.5, 0, 0.866],
+        "positions": [[60, 25, 38.45]],
+        "note": "square to the 30 deg face, centred on it"
+      }
+    ]
+  },
+  "build": {
+    "origin": "Model origin at the lower-left-front corner (spec datum bbox_min); X right, Y back, Z up. Drawing datums: A = bottom face (Z=0), B = left face (X=0), C = front face (Y=0).",
+    "extra_features": [
+      {"id": "body", "type": "block", "size": [80, 50, 50]},
+      {
+        "id": "CUT",
+        "type": "angled_cut",
+        "angle_deg": 30,
+        "start_x": 40,
+        "edge": "top right (X 80, Z 50)",
+        "right_height": 26.91,
+        "face_length": 46.19
+      }
+    ]
+  },
+  "expected": {
+    "dimensions": [
+      {"id": "length", "value": 80, "kind": "linear", "role": "size", "feature": "body"},
+      {"id": "width", "value": 50, "kind": "linear", "role": "size", "feature": "body"},
+      {"id": "height", "value": 50, "kind": "linear", "role": "size", "feature": "body"},
+      {"id": "cut_angle", "value": 30, "kind": "angle", "role": "size", "feature": "CUT", "alt_values": [60]},
+      {"id": "cut_x", "value": 40, "kind": "linear", "role": "location", "feature": "CUT", "datum": "B"},
+      {"id": "hole_d", "value": 10, "kind": "diameter", "role": "size", "feature": "H1"},
+      {"id": "hole_along", "value": 23.09, "kind": "linear", "role": "location", "feature": "H1"},
+      {"id": "hole_y", "value": 25, "kind": "linear", "role": "location", "feature": "H1", "datum": "C"}
+    ],
+    "views": {
+      "min": 3,
+      "required": [
+        {"type": "front"},
+        {"type": "top"},
+        {"type": "auxiliary", "why": "hole and face in true shape on the 30° face"}
+      ]
+    },
+    "notes": [{"text": "BREAK ALL SHARP EDGES", "regex": "BREAK (ALL )?SHARP EDGES|DEBURR", "rule": "N3"}],
+    "not_applicable": ["G1", "G2", "G3", "G4", "G5", "G6", "G7", "G8", "G9"],
+    "hole_count": 1
+  }
+}

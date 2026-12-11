@@ -1,0 +1,51 @@
+{
+  "id": "t1_08_pocketed_plate",
+  "tier": 1,
+  "title": "Pocketed plate with fillets",
+  "description": "150 x 100 x 20 mm plate with R10 outside corners and a centred 80 x 50 x 8 deep pocket with R6 corners.",
+  "spec": {
+    "schema": "solidworks-mcp/part-spec@1",
+    "name": "t1_08_pocketed_plate",
+    "description": "150 x 100 x 20 mm plate with R10 outside corners and a centred 80 x 50 x 8 deep pocket with R6 corners.",
+    "units": "mm",
+    "datum": "bbox_min",
+    "tolerance": {"linear": 0.2, "position": 0.4, "angular": 0.5},
+    "material": "6061-T6 (SS)",
+    "envelope": {"size": [150, 100, 20]},
+    "features": [
+      {
+        "id": "P1",
+        "type": "pocket",
+        "length": 80,
+        "width": 50,
+        "depth": 8,
+        "corner_radius": 6,
+        "axis": "+z",
+        "positions": [[75, 50]]
+      },
+      {"id": "F1", "type": "fillet", "radius": 10, "count": 4, "note": "vertical outside corners"}
+    ]
+  },
+  "build": {
+    "origin": "Model origin at the lower-left-front corner (spec datum bbox_min); X right, Y back, Z up. Drawing datums: A = bottom face (Z=0), B = left face (X=0), C = front face (Y=0).",
+    "extra_features": [{"id": "body", "type": "block", "size": [150, 100, 20]}]
+  },
+  "expected": {
+    "dimensions": [
+      {"id": "length", "value": 150, "kind": "linear", "role": "size", "feature": "body"},
+      {"id": "width", "value": 100, "kind": "linear", "role": "size", "feature": "body"},
+      {"id": "thickness", "value": 20, "kind": "linear", "role": "size", "feature": "body"},
+      {"id": "corner_r", "value": 10, "kind": "radius", "role": "size", "feature": "F1", "count": 4},
+      {"id": "pocket_l", "value": 80, "kind": "linear", "role": "size", "feature": "P1"},
+      {"id": "pocket_w", "value": 50, "kind": "linear", "role": "size", "feature": "P1"},
+      {"id": "pocket_depth", "value": 8, "kind": "linear", "role": "size", "feature": "P1", "alt_values": [12]},
+      {"id": "pocket_r", "value": 6, "kind": "radius", "role": "size", "feature": "P1", "count": 4},
+      {"id": "pocket_x", "value": 35, "kind": "linear", "role": "location", "feature": "P1", "datum": "B"},
+      {"id": "pocket_y", "value": 25, "kind": "linear", "role": "location", "feature": "P1", "datum": "C"}
+    ],
+    "views": {"min": 2, "required": [{"type": "front"}, {"type": "top"}]},
+    "notes": [{"text": "BREAK ALL SHARP EDGES", "regex": "BREAK (ALL )?SHARP EDGES|DEBURR", "rule": "N3"}],
+    "not_applicable": ["G1", "G2", "G3", "G4", "G5", "G6", "G7", "G8", "G9", "V9"],
+    "hole_count": 0
+  }
+}

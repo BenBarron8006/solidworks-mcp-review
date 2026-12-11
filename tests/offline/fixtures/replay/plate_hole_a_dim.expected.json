@@ -1,0 +1,18 @@
+{
+  "schema": "solidworks-mcp/replay-expected@1",
+  "_comment": "SYNTHETIC expected outcome, written independently of any checker output. For a real incident this comes from the approved spec, the reference drawing or a human-confirmed diagnosis.",
+  "derived_from": "approved plate spec (tests/offline/fixtures/plate/brief.json) and its answer key: requirement A_dia is the Ø6 diameter of hole_A; B_dia is the Ø6 diameter of hole_B",
+  "part": "plate_family_p1",
+  "requirements_in_scope": ["cfg", "A_dia", "B_dia", "A_x", "A_y", "B_x", "B_y"],
+  "fixtures": {
+    "plate_hole_a_dim.control.json": {"all": "met"},
+    "plate_hole_a_dim.on_hole_b.json": {
+      "changed": {"A_dia": {"status": "failed", "wrong_entity": "hole_B", "approved_entity": "hole_A"}},
+      "others": "unchanged from control"
+    },
+    "plate_hole_a_dim.no_attachment.json": {
+      "changed": {"A_dia": {"status": "not_measured"}},
+      "others": "unchanged from control"
+    }
+  }
+}

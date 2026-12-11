@@ -1,0 +1,82 @@
+{
+  "id": "t2_01_bearing_housing",
+  "tier": 2,
+  "title": "Bearing housing needing a section",
+  "description": "Housing for a 6204 bearing: 110 x 50 x 15 base with two 11 mm mounting holes 10 mm from the ends; 70 x 50 x 70 body centred on it. 47 mm H7 bearing seat 14 deep from the front, 30 mm bore through the rest, axis 40 mm up.",
+  "spec": {
+    "schema": "solidworks-mcp/part-spec@1",
+    "name": "t2_01_bearing_housing",
+    "description": "Housing for a 6204 bearing: 110 x 50 x 15 base with two 11 mm mounting holes 10 mm from the ends; 70 x 50 x 70 body centred on it. 47 mm H7 bearing seat 14 deep from the front, 30 mm bore through the rest, axis 40 mm up.",
+    "units": "mm",
+    "datum": "bbox_min",
+    "tolerance": {"linear": 0.2, "position": 0.4, "angular": 0.5},
+    "material": "6061-T6 (SS)",
+    "envelope": {"size": [110, 50, 70]},
+    "features": [
+      {
+        "id": "SEAT",
+        "type": "hole",
+        "diameter": 47,
+        "depth": 14,
+        "axis": "y",
+        "positions": [[55, 40]],
+        "tol": {"plus": 0.025, "minus": 0},
+        "note": "H7, from the front face"
+      },
+      {"id": "BORE", "type": "hole", "diameter": 30, "depth": "thru", "axis": "y", "positions": [[55, 40]]},
+      {
+        "id": "MNT",
+        "type": "hole",
+        "diameter": 11,
+        "depth": "thru",
+        "axis": "z",
+        "positions": [[10, 25], [100, 25]]
+      }
+    ]
+  },
+  "build": {
+    "origin": "Model origin at the lower-left-front corner (spec datum bbox_min); X right, Y back, Z up. Drawing datums: A = bottom face (Z=0), B = left face (X=0), C = front face (Y=0).",
+    "extra_features": [
+      {"id": "base", "type": "block", "size": [110, 50, 15]},
+      {"id": "body", "type": "block", "size": [70, 50, 70], "at": [20, 0, 0]}
+    ]
+  },
+  "expected": {
+    "dimensions": [
+      {"id": "base_len", "value": 110, "kind": "linear", "role": "size", "feature": "base"},
+      {"id": "depth", "value": 50, "kind": "linear", "role": "size", "feature": "base"},
+      {"id": "base_t", "value": 15, "kind": "linear", "role": "size", "feature": "base"},
+      {"id": "body_w", "value": 70, "kind": "linear", "role": "size", "feature": "body"},
+      {"id": "height", "value": 70, "kind": "linear", "role": "size", "feature": "body"},
+      {
+        "id": "seat_d",
+        "value": 47,
+        "kind": "diameter",
+        "role": "size",
+        "feature": "SEAT",
+        "tol": {"plus": 0.025, "minus": 0}
+      },
+      {"id": "seat_depth", "value": 14, "kind": "linear", "role": "size", "feature": "SEAT"},
+      {"id": "bore_d", "value": 30, "kind": "diameter", "role": "size", "feature": "BORE"},
+      {"id": "axis_z", "value": 40, "kind": "linear", "role": "location", "feature": "SEAT", "datum": "A"},
+      {"id": "axis_x", "value": 55, "kind": "linear", "role": "location", "feature": "SEAT", "datum": "B"},
+      {"id": "mount_d", "value": 11, "kind": "diameter", "role": "size", "feature": "MNT", "count": 2},
+      {
+        "id": "mount_x2",
+        "value": 100,
+        "kind": "linear",
+        "role": "location",
+        "feature": "MNT",
+        "datum": "B",
+        "alt_values": [90]
+      }
+    ],
+    "views": {
+      "min": 3,
+      "required": [{"type": "front"}, {"type": "top"}, {"type": "section", "why": "stepped bore is hidden in plain views"}]
+    },
+    "notes": [{"text": "BREAK ALL SHARP EDGES", "regex": "BREAK (ALL )?SHARP EDGES|DEBURR", "rule": "N3"}],
+    "not_applicable": ["G1", "G2", "G3", "G4", "G5", "G6", "G7", "G8", "G9"],
+    "hole_count": 4
+  }
+}

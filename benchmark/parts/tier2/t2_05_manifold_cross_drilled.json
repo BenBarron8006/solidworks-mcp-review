@@ -1,0 +1,96 @@
+{
+  "id": "t2_05_manifold_cross_drilled",
+  "tier": 2,
+  "title": "Manifold block with cross-drilled holes",
+  "description": "60 x 50 x 40 aluminium manifold: 10 mm gallery through along X at Y 25, Z 20, both ends M12x1.5 12 deep for plugs; 8 mm port from the front 30 deep at X 20; 6 mm port from the top 25 deep at X 40, Y 25.",
+  "spec": {
+    "schema": "solidworks-mcp/part-spec@1",
+    "name": "t2_05_manifold_cross_drilled",
+    "description": "60 x 50 x 40 aluminium manifold: 10 mm gallery through along X at Y 25, Z 20, both ends M12x1.5 12 deep for plugs; 8 mm port from the front 30 deep at X 20; 6 mm port from the top 25 deep at X 40, Y 25.",
+    "units": "mm",
+    "datum": "bbox_min",
+    "tolerance": {"linear": 0.2, "position": 0.4, "angular": 0.5},
+    "material": "6061-T6 (SS)",
+    "envelope": {"size": [60, 50, 40]},
+    "features": [
+      {"id": "GAL", "type": "hole", "diameter": 10, "depth": "thru", "axis": "x", "positions": [[25, 20]]},
+      {
+        "id": "PLUG",
+        "type": "hole",
+        "diameter": 10.5,
+        "depth": 14,
+        "axis": "x",
+        "count": 2,
+        "positions": [[0, 25, 20], [60, 25, 20]],
+        "note": "tap drill at each gallery end"
+      },
+      {"id": "T1", "type": "thread", "designation": "M12x1.5", "depth": 12, "on": "PLUG", "class": "6H"},
+      {
+        "id": "PF",
+        "type": "hole",
+        "diameter": 8,
+        "depth": 30,
+        "axis": "y",
+        "positions": [[20, 20]],
+        "note": "from the front face"
+      },
+      {
+        "id": "PT",
+        "type": "hole",
+        "diameter": 6,
+        "depth": 25,
+        "axis": "z",
+        "positions": [[40, 25]],
+        "note": "from the top face"
+      }
+    ]
+  },
+  "build": {
+    "origin": "Model origin at the lower-left-front corner (spec datum bbox_min); X right, Y back, Z up. Drawing datums: A = bottom face (Z=0), B = left face (X=0), C = front face (Y=0).",
+    "extra_features": [{"id": "body", "type": "block", "size": [60, 50, 40]}]
+  },
+  "expected": {
+    "dimensions": [
+      {"id": "length", "value": 60, "kind": "linear", "role": "size", "feature": "body"},
+      {"id": "width", "value": 50, "kind": "linear", "role": "size", "feature": "body"},
+      {"id": "height", "value": 40, "kind": "linear", "role": "size", "feature": "body"},
+      {"id": "gallery_d", "value": 10, "kind": "diameter", "role": "size", "feature": "GAL"},
+      {"id": "gallery_y", "value": 25, "kind": "linear", "role": "location", "feature": "GAL", "datum": "C"},
+      {"id": "gallery_z", "value": 20, "kind": "linear", "role": "location", "feature": "GAL", "datum": "A"},
+      {"id": "front_d", "value": 8, "kind": "diameter", "role": "size", "feature": "PF"},
+      {"id": "front_depth", "value": 30, "kind": "linear", "role": "size", "feature": "PF"},
+      {"id": "front_x", "value": 20, "kind": "linear", "role": "location", "feature": "PF", "datum": "B"},
+      {"id": "top_d", "value": 6, "kind": "diameter", "role": "size", "feature": "PT"},
+      {"id": "top_depth", "value": 25, "kind": "linear", "role": "size", "feature": "PT"},
+      {
+        "id": "top_x",
+        "value": 40,
+        "kind": "linear",
+        "role": "location",
+        "feature": "PT",
+        "datum": "B",
+        "alt_values": [20]
+      }
+    ],
+    "views": {
+      "min": 3,
+      "required": [
+        {"type": "front"},
+        {"type": "top"},
+        {"type": "section", "why": "cross-drilled intersections are hidden otherwise"}
+      ]
+    },
+    "notes": [{"text": "BREAK ALL SHARP EDGES", "regex": "BREAK (ALL )?SHARP EDGES|DEBURR", "rule": "N3"}],
+    "callouts": [
+      {
+        "id": "plugs",
+        "feature": "T1",
+        "rule": "D20",
+        "regex": "M12\\s*[xX×]\\s*1\\.5(?!\\d)",
+        "shows": "2X M12x1.5-6H ↧ 12"
+      }
+    ],
+    "not_applicable": ["G1", "G2", "G3", "G4", "G5", "G6", "G7", "G8", "G9"],
+    "hole_count": 5
+  }
+}

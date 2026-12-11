@@ -1,0 +1,96 @@
+{
+  "id": "t1_02_l_bracket_slots",
+  "tier": 1,
+  "title": "L-bracket with slots",
+  "description": "Machined aluminium L-bracket, 6 mm thick: 80 mm base, 60 mm upright, 50 mm wide, R6 inside corner. Two 8.5 mm wide slots 20.5 long (along X) in the base, two 8.5 mm holes in the upright 40 mm up.",
+  "spec": {
+    "schema": "solidworks-mcp/part-spec@1",
+    "name": "t1_02_l_bracket_slots",
+    "description": "Machined aluminium L-bracket, 6 mm thick: 80 mm base, 60 mm upright, 50 mm wide, R6 inside corner. Two 8.5 mm wide slots 20.5 long (along X) in the base, two 8.5 mm holes in the upright 40 mm up.",
+    "units": "mm",
+    "datum": "bbox_min",
+    "tolerance": {"linear": 0.2, "position": 0.4, "angular": 0.5},
+    "material": "6061-T6 (SS)",
+    "envelope": {"size": [80, 50, 60]},
+    "features": [
+      {
+        "id": "S1",
+        "type": "slot",
+        "width": 8.5,
+        "length": 20.5,
+        "depth": "thru",
+        "axis": "z",
+        "positions": [[50, 12.5], [50, 37.5]],
+        "tol": {"plus": 0.2, "minus": 0},
+        "note": "length along X"
+      },
+      {
+        "id": "H1",
+        "type": "hole",
+        "diameter": 8.5,
+        "depth": "thru",
+        "axis": "x",
+        "positions": [[12.5, 40], [37.5, 40]]
+      },
+      {"id": "F1", "type": "fillet", "radius": 6, "count": 1, "note": "inside corner"}
+    ]
+  },
+  "build": {
+    "origin": "Model origin at the lower-left-front corner (spec datum bbox_min); X right, Y back, Z up. Drawing datums: A = bottom face (Z=0), B = left face (X=0), C = front face (Y=0).",
+    "extra_features": [
+      {
+        "id": "body",
+        "type": "l_profile_extrude",
+        "sketch_plane": "XZ",
+        "leg_x": 80,
+        "leg_z": 60,
+        "thickness": 6,
+        "depth_y": 50,
+        "note": "upright at X 0..6, base at Z 0..6"
+      }
+    ]
+  },
+  "expected": {
+    "dimensions": [
+      {"id": "base_len", "value": 80, "kind": "linear", "role": "size", "feature": "body"},
+      {"id": "width", "value": 50, "kind": "linear", "role": "size", "feature": "body"},
+      {"id": "height", "value": 60, "kind": "linear", "role": "size", "feature": "body"},
+      {"id": "thickness", "value": 6, "kind": "linear", "role": "size", "feature": "body"},
+      {"id": "inside_r", "value": 6, "kind": "radius", "role": "size", "feature": "F1"},
+      {"id": "slot_w", "value": 8.5, "kind": "linear", "role": "size", "feature": "S1", "count": 2},
+      {"id": "slot_len", "value": 20.5, "kind": "linear", "role": "size", "feature": "S1", "alt_values": [12]},
+      {
+        "id": "slot_x",
+        "value": 50,
+        "kind": "linear",
+        "role": "location",
+        "feature": "S1",
+        "datum": "B",
+        "alt_values": [30]
+      },
+      {
+        "id": "slot_y2",
+        "value": 37.5,
+        "kind": "linear",
+        "role": "location",
+        "feature": "S1",
+        "datum": "C",
+        "alt_values": [25]
+      },
+      {"id": "hole_dia", "value": 8.5, "kind": "diameter", "role": "size", "feature": "H1", "count": 2},
+      {
+        "id": "hole_z",
+        "value": 40,
+        "kind": "linear",
+        "role": "location",
+        "feature": "H1",
+        "datum": "A",
+        "alt_values": [20]
+      }
+    ],
+    "views": {"min": 3, "required": [{"type": "front"}, {"type": "top"}, {"type": "right"}]},
+    "notes": [{"text": "BREAK ALL SHARP EDGES", "regex": "BREAK (ALL )?SHARP EDGES|DEBURR", "rule": "N3"}],
+    "not_applicable": ["G1", "G2", "G3", "G4", "G5", "G6", "G7", "G8", "G9"],
+    "hole_count": 2
+  }
+}

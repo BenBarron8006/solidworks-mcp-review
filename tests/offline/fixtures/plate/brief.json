@@ -1,0 +1,34 @@
+{
+  "_comment": "SYNTHETIC design brief for the offline plate benchmark. Written by hand; not captured from SolidWorks. The answer key is a separate file (answer_key.json) written from the approved intent, not generated from this brief.",
+  "id": "plate_family_p1",
+  "tier": 1,
+  "title": "Locating plate family (two configurations)",
+  "description": "Aluminium locating plate, 127 x 76.2 x 9.525 mm (5 x 3 x 0.375 in), configuration LONG; configuration SHORT is 114.3 mm long. Two Ø6 holes, A and B, for two different dowel pins (A is the primary locator, B the secondary). A 4-hole Ø5 clamp pattern on a 38.1 x 25.4 mm grid. A 19.05 x 12.7 mm notch at the back-right corner makes the part asymmetric so it cannot be loaded backwards. Datums: A bottom face, B left edge, C front edge.",
+  "spec": {
+    "schema": "solidworks-mcp/part-spec@1",
+    "name": "plate_family_p1",
+    "description": "Locating plate, configuration LONG.",
+    "units": "mm",
+    "datum": "bbox_min",
+    "tolerance": {"linear": 0.1, "position": 0.1, "angular": 0.5},
+    "material": "6061-T6 (SS)",
+    "envelope": {"size": [127, 76.2, 9.525]},
+    "features": [
+      {"id": "hole_A", "type": "hole", "diameter": 6, "depth": "thru", "axis": "z", "positions": [[19.05, 38.1]],
+       "tol": {"plus": 0.012, "minus": 0}, "note": "primary dowel"},
+      {"id": "hole_B", "type": "hole", "diameter": 6, "depth": "thru", "axis": "z", "positions": [[44.45, 19.05]],
+       "tol": {"plus": 0.012, "minus": 0}, "note": "secondary dowel; same size as A on purpose"},
+      {"id": "pattern_P", "type": "hole", "diameter": 5, "depth": "thru", "axis": "z",
+       "positions": [[63.5, 25.4], [101.6, 25.4], [63.5, 50.8], [101.6, 50.8]], "tol": 0.1}
+    ]
+  },
+  "build": {
+    "origin": "Model origin at the lower-left-front corner (spec datum bbox_min); X right, Y back, Z up. Datums: A = bottom face, B = left edge face (X=0), C = front edge face (Y=0).",
+    "configurations": {"LONG": {"length": 127}, "SHORT": {"length": 114.3}},
+    "pattern_members": {"pattern_P": ["P1", "P2", "P3", "P4"]},
+    "extra_features": [
+      {"id": "body", "type": "block", "size": [127, 76.2, 9.525]},
+      {"id": "notch", "type": "corner_notch", "corner": "back_right", "size": [19.05, 12.7]}
+    ]
+  }
+}

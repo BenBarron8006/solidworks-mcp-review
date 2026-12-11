@@ -1,0 +1,18 @@
+{
+  "schema": "solidworks-mcp/part-spec@1",
+  "name": "stepped-shaft",
+  "description": "Turned shaft along X: 25 mm body, 20 mm bearing seat, M12 threaded end",
+  "units": "mm",
+  "tolerance": {"linear": 0.05},
+  "material": "AISI 1045 Steel, cold drawn",
+  "envelope": {"size": [120, 25, 25], "outer_diameter": 25, "tol": 0.1},
+  "mass": {"value_g": 395, "tol_pct": 3},
+  "features": [
+    {"id": "D1", "type": "step", "diameter": 25, "length": 60, "axis": "x"},
+    {"id": "D2", "type": "step", "diameter": 20, "length": 35, "axis": "x", "tol": {"plus": 0.0, "minus": 0.013}},
+    {"id": "D3", "type": "step", "diameter": 12, "length": 25, "axis": "x"},
+    {"id": "T1", "type": "thread", "designation": "M12x1.75", "depth": 20, "internal": false, "on": "D3"},
+    {"id": "C1", "type": "chamfer", "size": 1, "count": 2},
+    {"id": "CH", "type": "hole", "diameter": 3.15, "depth": 8, "axis": "x", "note": "centre drill on the body end"}
+  ]
+}

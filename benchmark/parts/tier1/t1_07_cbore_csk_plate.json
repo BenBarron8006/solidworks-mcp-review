@@ -1,0 +1,95 @@
+{
+  "id": "t1_07_cbore_csk_plate",
+  "tier": 1,
+  "title": "Counterbored and countersunk plate",
+  "description": "100 x 60 x 12 mm plate. Four counterbored holes for M5 socket heads (5.5 thru, 9.5 x 5.4 deep counterbore) 12 mm in from the corners; two countersunk holes for M5 flat heads (5.5 thru, 10.4 x 90 deg) at X 50, Y 15 and 45.",
+  "spec": {
+    "schema": "solidworks-mcp/part-spec@1",
+    "name": "t1_07_cbore_csk_plate",
+    "description": "100 x 60 x 12 mm plate. Four counterbored holes for M5 socket heads (5.5 thru, 9.5 x 5.4 deep counterbore) 12 mm in from the corners; two countersunk holes for M5 flat heads (5.5 thru, 10.4 x 90 deg) at X 50, Y 15 and 45.",
+    "units": "mm",
+    "datum": "bbox_min",
+    "tolerance": {"linear": 0.2, "position": 0.4, "angular": 0.5},
+    "material": "6061-T6 (SS)",
+    "envelope": {"size": [100, 60, 12]},
+    "features": [
+      {
+        "id": "CB",
+        "type": "hole",
+        "diameter": 5.5,
+        "depth": "thru",
+        "axis": "z",
+        "positions": [[12, 12], [88, 12], [12, 48], [88, 48]],
+        "cbore": {"diameter": 9.5, "depth": 5.4}
+      },
+      {
+        "id": "CS",
+        "type": "hole",
+        "diameter": 5.5,
+        "depth": "thru",
+        "axis": "z",
+        "positions": [[50, 15], [50, 45]],
+        "csink": {"diameter": 10.4, "angle": 90}
+      }
+    ]
+  },
+  "build": {
+    "origin": "Model origin at the lower-left-front corner (spec datum bbox_min); X right, Y back, Z up. Drawing datums: A = bottom face (Z=0), B = left face (X=0), C = front face (Y=0).",
+    "extra_features": [{"id": "body", "type": "block", "size": [100, 60, 12]}]
+  },
+  "expected": {
+    "dimensions": [
+      {"id": "length", "value": 100, "kind": "linear", "role": "size", "feature": "body"},
+      {"id": "width", "value": 60, "kind": "linear", "role": "size", "feature": "body"},
+      {"id": "thickness", "value": 12, "kind": "linear", "role": "size", "feature": "body"},
+      {
+        "id": "cb_x2",
+        "value": 88,
+        "kind": "linear",
+        "role": "location",
+        "feature": "CB",
+        "datum": "B",
+        "alt_values": [76]
+      },
+      {
+        "id": "cb_y2",
+        "value": 48,
+        "kind": "linear",
+        "role": "location",
+        "feature": "CB",
+        "datum": "C",
+        "alt_values": [36]
+      },
+      {"id": "cs_x", "value": 50, "kind": "linear", "role": "location", "feature": "CS", "datum": "B"},
+      {
+        "id": "cs_y2",
+        "value": 45,
+        "kind": "linear",
+        "role": "location",
+        "feature": "CS",
+        "datum": "C",
+        "alt_values": [30]
+      }
+    ],
+    "views": {"min": 2, "required": [{"type": "front"}, {"type": "top"}]},
+    "notes": [{"text": "BREAK ALL SHARP EDGES", "regex": "BREAK (ALL )?SHARP EDGES|DEBURR", "rule": "N3"}],
+    "callouts": [
+      {
+        "id": "cbore",
+        "feature": "CB",
+        "rule": "D19",
+        "regex": "(?=.*4\\s*X)(?=.*5\\.5)(?=.*(<HOLE-CBORE>|⌴|CBORE))(?=.*9\\.5)(?=.*5\\.4)",
+        "shows": "4X Ø5.5 THRU ⌴ Ø9.5 ↧ 5.4"
+      },
+      {
+        "id": "csk",
+        "feature": "CS",
+        "rule": "D19",
+        "regex": "(?=.*2\\s*X)(?=.*5\\.5)(?=.*(<HOLE-CSINK>|⌵|CSK))(?=.*10\\.4)(?=.*90)",
+        "shows": "2X Ø5.5 THRU ⌵ Ø10.4 X 90°"
+      }
+    ],
+    "not_applicable": ["G1", "G2", "G3", "G4", "G5", "G6", "G7", "G8", "G9"],
+    "hole_count": 6
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "id": "t2_03_clevis",
+  "tier": 2,
+  "title": "Clevis",
+  "description": "Steel clevis block 40 x 30 x 50: 14 mm slot 30 deep from the top, through in Y; a 10 mm H8 cross pin hole 10 mm below the top through both tines; an M12x1.75 hole 20 deep (thread) in the bottom.",
+  "spec": {
+    "schema": "solidworks-mcp/part-spec@1",
+    "name": "t2_03_clevis",
+    "description": "Steel clevis block 40 x 30 x 50: 14 mm slot 30 deep from the top, through in Y; a 10 mm H8 cross pin hole 10 mm below the top through both tines; an M12x1.75 hole 20 deep (thread) in the bottom.",
+    "units": "mm",
+    "datum": "bbox_min",
+    "tolerance": {"linear": 0.2, "position": 0.4, "angular": 0.5},
+    "material": "AISI 1018",
+    "envelope": {"size": [40, 30, 50]},
+    "features": [
+      {
+        "id": "SL",
+        "type": "pocket",
+        "length": 30,
+        "width": 14,
+        "depth": 30,
+        "corner_radius": 0,
+        "axis": "+z",
+        "positions": [[20, 15]],
+        "note": "open through in Y (clevis slot)"
+      },
+      {
+        "id": "PIN",
+        "type": "hole",
+        "diameter": 10,
+        "depth": "thru",
+        "axis": "x",
+        "positions": [[15, 40]],
+        "tol": {"plus": 0.022, "minus": 0},
+        "note": "H8"
+      },
+      {
+        "id": "H1",
+        "type": "hole",
+        "diameter": 10.2,
+        "depth": 24,
+        "axis": "z",
+        "positions": [[20, 15]],
+        "note": "from the bottom face"
+      },
+      {"id": "T1", "type": "thread", "designation": "M12x1.75", "depth": 20, "on": "H1", "class": "6H"}
+    ]
+  },
+  "build": {
+    "origin": "Model origin at the lower-left-front corner (spec datum bbox_min); X right, Y back, Z up. Drawing datums: A = bottom face (Z=0), B = left face (X=0), C = front face (Y=0).",
+    "extra_features": [{"id": "body", "type": "block", "size": [40, 30, 50]}]
+  },
+  "expected": {
+    "dimensions": [
+      {"id": "length", "value": 40, "kind": "linear", "role": "size", "feature": "body"},
+      {"id": "width", "value": 30, "kind": "linear", "role": "size", "feature": "body"},
+      {"id": "height", "value": 50, "kind": "linear", "role": "size", "feature": "body"},
+      {"id": "slot_w", "value": 14, "kind": "linear", "role": "size", "feature": "SL"},
+      {"id": "slot_depth", "value": 30, "kind": "linear", "role": "size", "feature": "SL", "alt_values": [20]},
+      {
+        "id": "pin_d",
+        "value": 10,
+        "kind": "diameter",
+        "role": "size",
+        "feature": "PIN",
+        "tol": {"plus": 0.022, "minus": 0}
+      },
+      {
+        "id": "pin_z",
+        "value": 40,
+        "kind": "linear",
+        "role": "location",
+        "feature": "PIN",
+        "datum": "A",
+        "alt_values": [10]
+      },
+      {"id": "pin_y", "value": 15, "kind": "linear", "role": "location", "feature": "PIN", "datum": "C"}
+    ],
+    "views": {"min": 3, "required": [{"type": "front"}, {"type": "top"}, {"type": "right"}]},
+    "notes": [{"text": "BREAK ALL SHARP EDGES", "regex": "BREAK (ALL )?SHARP EDGES|DEBURR", "rule": "N3"}],
+    "callouts": [
+      {
+        "id": "tap",
+        "feature": "T1",
+        "rule": "D20",
+        "regex": "M12\\s*[xX×]\\s*1\\.75",
+        "shows": "M12x1.75-6H ↧ 20"
+      },
+      {
+        "id": "tap_depth",
+        "feature": "T1",
+        "rule": "D19",
+        "regex": "M12.*(<HOLE-DEPTH>|↧|DEEP|DP).*20",
+        "shows": "M12x1.75-6H ↧ 20"
+      }
+    ],
+    "not_applicable": ["G1", "G2", "G3", "G4", "G5", "G6", "G7", "G8", "G9"],
+    "hole_count": 2
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "id": "t1_06_tapped_block",
+  "tier": 1,
+  "title": "Block with M6 and 1/4-20 tapped holes",
+  "description": "60 x 40 x 25 mm aluminium block. Two M6x1.0-6H holes, 12 thread depth (5.0 drill 15 deep), in the top face 30 mm apart. One 1/4-20 UNC-2B hole 12 deep in the right face, centred.",
+  "spec": {
+    "schema": "solidworks-mcp/part-spec@1",
+    "name": "t1_06_tapped_block",
+    "description": "60 x 40 x 25 mm aluminium block. Two M6x1.0-6H holes, 12 thread depth (5.0 drill 15 deep), in the top face 30 mm apart. One 1/4-20 UNC-2B hole 12 deep in the right face, centred.",
+    "units": "mm",
+    "datum": "bbox_min",
+    "tolerance": {"linear": 0.2, "position": 0.4, "angular": 0.5},
+    "material": "6061-T6 (SS)",
+    "envelope": {"size": [60, 40, 25]},
+    "features": [
+      {"id": "H1", "type": "hole", "diameter": 5.0, "depth": 15, "axis": "z", "positions": [[15, 20], [45, 20]]},
+      {"id": "T1", "type": "thread", "designation": "M6x1", "depth": 12, "on": "H1", "class": "6H"},
+      {
+        "id": "H2",
+        "type": "hole",
+        "diameter": 5.1,
+        "depth": 15,
+        "axis": "x",
+        "positions": [[20, 12.5]],
+        "note": "drilled from the right face (X 60)"
+      },
+      {"id": "T2", "type": "thread", "designation": "1/4-20 UNC", "depth": 12, "on": "H2", "class": "2B"}
+    ]
+  },
+  "build": {
+    "origin": "Model origin at the lower-left-front corner (spec datum bbox_min); X right, Y back, Z up. Drawing datums: A = bottom face (Z=0), B = left face (X=0), C = front face (Y=0).",
+    "extra_features": [{"id": "body", "type": "block", "size": [60, 40, 25]}]
+  },
+  "expected": {
+    "dimensions": [
+      {"id": "length", "value": 60, "kind": "linear", "role": "size", "feature": "body"},
+      {"id": "width", "value": 40, "kind": "linear", "role": "size", "feature": "body"},
+      {"id": "height", "value": 25, "kind": "linear", "role": "size", "feature": "body"},
+      {
+        "id": "m6_x",
+        "value": 15,
+        "kind": "linear",
+        "role": "location",
+        "feature": "H1",
+        "datum": "B",
+        "alt_values": [30]
+      },
+      {"id": "m6_y", "value": 20, "kind": "linear", "role": "location", "feature": "H1", "datum": "C"},
+      {"id": "unc_z", "value": 12.5, "kind": "linear", "role": "location", "feature": "H2", "datum": "A"}
+    ],
+    "views": {"min": 3, "required": [{"type": "front"}, {"type": "top"}, {"type": "right"}]},
+    "notes": [{"text": "BREAK ALL SHARP EDGES", "regex": "BREAK (ALL )?SHARP EDGES|DEBURR", "rule": "N3"}],
+    "callouts": [
+      {
+        "id": "m6",
+        "feature": "T1",
+        "rule": "D20",
+        "regex": "2\\s*X.*M6\\s*[xX×]\\s*1(\\.0)?",
+        "shows": "2X M6x1.0-6H ↧ 12"
+      },
+      {
+        "id": "m6_depth",
+        "feature": "T1",
+        "rule": "D19",
+        "regex": "M6.*(<HOLE-DEPTH>|↧|DEEP|DP).*12",
+        "shows": "2X M6x1.0-6H ↧ 12"
+      },
+      {
+        "id": "unc",
+        "feature": "T2",
+        "rule": "D20",
+        "regex": "1/4\\s*-\\s*20\\s*UNC",
+        "shows": "1/4-20 UNC-2B ↧ 12"
+      }
+    ],
+    "not_applicable": ["G1", "G2", "G3", "G4", "G5", "G6", "G7", "G8", "G9"],
+    "hole_count": 3
+  }
+}

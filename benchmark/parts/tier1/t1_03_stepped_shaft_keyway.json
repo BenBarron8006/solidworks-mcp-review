@@ -1,0 +1,95 @@
+{
+  "id": "t1_03_stepped_shaft_keyway",
+  "tier": 1,
+  "title": "Stepped shaft with chamfers and keyway",
+  "description": "Steel shaft 130 mm long: 20 mm h6 journals 30 and 40 mm long either side of a 30 mm x 60 mm centre. 8 mm N9 keyway 40 long, 4 deep, in the 30 mm section starting 10 mm from the step. 1 x 45 deg end chamfers.",
+  "spec": {
+    "schema": "solidworks-mcp/part-spec@1",
+    "name": "t1_03_stepped_shaft_keyway",
+    "description": "Steel shaft 130 mm long: 20 mm h6 journals 30 and 40 mm long either side of a 30 mm x 60 mm centre. 8 mm N9 keyway 40 long, 4 deep, in the 30 mm section starting 10 mm from the step. 1 x 45 deg end chamfers.",
+    "units": "mm",
+    "datum": "origin",
+    "tolerance": {"linear": 0.1, "position": 0.2, "angular": 0.5},
+    "material": "AISI 1045 Steel, cold drawn",
+    "envelope": {"size": [130, 30, 30], "outer_diameter": 30},
+    "features": [
+      {
+        "id": "J1",
+        "type": "step",
+        "diameter": 20,
+        "length": 30,
+        "axis": "x",
+        "tol": {"plus": 0, "minus": 0.013},
+        "note": "h6"
+      },
+      {"id": "C30", "type": "step", "diameter": 30, "length": 60, "axis": "x"},
+      {
+        "id": "J2",
+        "type": "step",
+        "diameter": 20,
+        "length": 40,
+        "axis": "x",
+        "tol": {"plus": 0, "minus": 0.013},
+        "note": "h6"
+      },
+      {"id": "CH", "type": "chamfer", "size": 1, "angle": 45, "count": 2, "note": "both end faces"}
+    ]
+  },
+  "build": {
+    "origin": "Axis along model X, origin at the centre of the left end face (spec datum origin). Drawing datums: A = the axis, B = the left end face.",
+    "extra_features": [
+      {
+        "id": "KW",
+        "type": "keyway",
+        "on": "C30",
+        "width": 8,
+        "depth": 4,
+        "length": 40,
+        "start_x": 40,
+        "end": "round",
+        "tol": {"width": {"plus": 0, "minus": 0.036}},
+        "note": "N9"
+      }
+    ]
+  },
+  "expected": {
+    "dimensions": [
+      {
+        "id": "journal_d",
+        "value": 20,
+        "kind": "diameter",
+        "role": "size",
+        "feature": "J1",
+        "tol": {"plus": 0, "minus": 0.013}
+      },
+      {"id": "centre_d", "value": 30, "kind": "diameter", "role": "size", "feature": "C30"},
+      {"id": "len_1", "value": 30, "kind": "linear", "role": "size", "feature": "J1"},
+      {"id": "len_2", "value": 60, "kind": "linear", "role": "size", "feature": "C30"},
+      {"id": "overall", "value": 130, "kind": "linear", "role": "size", "feature": "C30"},
+      {
+        "id": "key_w",
+        "value": 8,
+        "kind": "linear",
+        "role": "size",
+        "feature": "KW",
+        "tol": {"plus": 0, "minus": 0.036}
+      },
+      {"id": "key_depth", "value": 26, "kind": "linear", "role": "size", "feature": "KW", "alt_values": [4]},
+      {"id": "key_len", "value": 40, "kind": "linear", "role": "size", "feature": "KW"},
+      {
+        "id": "key_x",
+        "value": 40,
+        "kind": "linear",
+        "role": "location",
+        "feature": "KW",
+        "datum": "B",
+        "alt_values": [10]
+      },
+      {"id": "chamfer", "value": 1, "kind": "chamfer", "role": "size", "feature": "CH", "count": 2}
+    ],
+    "views": {"min": 2, "required": [{"type": "front"}, {"type": "section", "why": "keyway depth in true shape"}]},
+    "notes": [{"text": "BREAK ALL SHARP EDGES", "regex": "BREAK (ALL )?SHARP EDGES|DEBURR", "rule": "N3"}],
+    "not_applicable": ["G1", "G2", "G3", "G4", "G5", "G6", "G7", "G8", "G9"],
+    "hole_count": 0
+  }
+}

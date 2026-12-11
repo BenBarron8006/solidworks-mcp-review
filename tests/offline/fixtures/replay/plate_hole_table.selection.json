@@ -1,0 +1,286 @@
+{
+ "schema": "solidworks-mcp/replay@1",
+ "boundary": "adapter_selection",
+ "provenance": {
+  "origin": "synthetic",
+  "repo_commit": "ef2907c",
+  "operation": "add_hole_table",
+  "options": {
+   "tags": "letters"
+  },
+  "solidworks": {
+   "version": null,
+   "service_pack": null
+  },
+  "notes": "SYNTHETIC: plate top view candidates built by hand; P4's SelectEntity is recorded as returning False. Not captured from SolidWorks."
+ },
+ "inputs": {
+  "view": {
+   "id": "V-TOP",
+   "orientation": "top",
+   "scale": 1.0,
+   "configuration": "LONG",
+   "model_to_view": [
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1.0
+   ]
+  },
+  "units": {
+   "model": "mm",
+   "sheet": "mm",
+   "display": "mm"
+  },
+  "request": {
+   "datum_x": 0,
+   "datum_y": 0,
+   "datum_z": 0,
+   "x": 10,
+   "y": 10,
+   "unit": "mm"
+  },
+  "candidates": [
+   {
+    "id": "hole_A",
+    "type": "circle",
+    "center": [
+     0.01905,
+     0.0381,
+     0.009525
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "r": 0.003,
+    "select_returns": true
+   },
+   {
+    "id": "hole_B",
+    "type": "circle",
+    "center": [
+     0.04445,
+     0.01905,
+     0.009525
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "r": 0.003,
+    "select_returns": true
+   },
+   {
+    "id": "P1",
+    "type": "circle",
+    "center": [
+     0.0635,
+     0.0254,
+     0.009525
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "r": 0.0025,
+    "select_returns": true
+   },
+   {
+    "id": "P2",
+    "type": "circle",
+    "center": [
+     0.1016,
+     0.0254,
+     0.009525
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "r": 0.0025,
+    "select_returns": true
+   },
+   {
+    "id": "P3",
+    "type": "circle",
+    "center": [
+     0.0635,
+     0.0508,
+     0.009525
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "r": 0.0025,
+    "select_returns": true
+   },
+   {
+    "id": "P4",
+    "type": "circle",
+    "center": [
+     0.1016,
+     0.0508,
+     0.009525
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "r": 0.0025,
+    "select_returns": false
+   },
+   {
+    "id": "edge_right",
+    "type": "line",
+    "line": [
+     [
+      0.127,
+      0
+     ],
+     [
+      0.127,
+      0.0762
+     ]
+    ]
+   },
+   {
+    "id": "edge_back",
+    "type": "line",
+    "line": [
+     [
+      0,
+      0.0762
+     ],
+     [
+      0.127,
+      0.0762
+     ]
+    ]
+   },
+   {
+    "id": "edge_left",
+    "type": "line",
+    "line": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0.0762
+     ]
+    ]
+   },
+   {
+    "id": "edge_front",
+    "type": "line",
+    "line": [
+     [
+      0,
+      0
+     ],
+     [
+      0.127,
+      0
+     ]
+    ]
+   }
+  ],
+  "table_rows": [
+   [
+    "TAG",
+    "X",
+    "Y",
+    "SIZE"
+   ],
+   [
+    "A1",
+    "19.05",
+    "38.1",
+    "Ø6 THRU"
+   ],
+   [
+    "A2",
+    "44.45",
+    "19.05",
+    "Ø6 THRU"
+   ],
+   [
+    "A3",
+    "63.5",
+    "25.4",
+    "Ø5 THRU"
+   ],
+   [
+    "A4",
+    "101.6",
+    "25.4",
+    "Ø5 THRU"
+   ],
+   [
+    "A5",
+    "63.5",
+    "50.8",
+    "Ø5 THRU"
+   ]
+  ]
+ },
+ "recorded_attempts": [
+  {
+   "entity": "edge_left",
+   "append": false,
+   "returned": true
+  },
+  {
+   "entity": "hole_A",
+   "append": true,
+   "returned": true
+  },
+  {
+   "entity": "hole_B",
+   "append": true,
+   "returned": true
+  },
+  {
+   "entity": "P1",
+   "append": true,
+   "returned": true
+  },
+  {
+   "entity": "P2",
+   "append": true,
+   "returned": true
+  },
+  {
+   "entity": "P3",
+   "append": true,
+   "returned": true
+  },
+  {
+   "entity": "P4",
+   "append": true,
+   "returned": false
+  }
+ ],
+ "historical_output": {
+  "note": "illustrative: before this commit add_hole_table ignored SelectEntity's return value, so the result said nothing about P4",
+  "message": "Hole table with 5 rows"
+ }
+}

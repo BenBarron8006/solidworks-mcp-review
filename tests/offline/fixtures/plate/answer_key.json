@@ -1,0 +1,35 @@
+{
+  "_comment": "SYNTHETIC, hand-written answer key for the plate family (configuration LONG). Written from the approved intent: which feature each requirement is about, the datum it is measured from, the axis, the nominal value and units, and the tolerance that applies. It is never derived from a drawing, a checker result or an observation, and it is kept out of production code. Nominals are in mm; an inch drawing must show the same values converted (25.4 mm -> 1.000).",
+  "schema": "solidworks-mcp/answer-key@1",
+  "part": "plate_family_p1",
+  "expected": {
+    "configuration": "LONG",
+    "datums": {"A": ["face_bottom"], "B": ["edge_left"], "C": ["edge_front"]},
+    "tolerance_block": {"mm": {"X.X": 0.2, "X.XX": 0.1}, "inch": {".XX": 0.01, ".XXX": 0.005}},
+    "requirements": [
+      {"id": "cfg", "kind": "configuration", "note": "every view shows configuration LONG"},
+      {"id": "length", "kind": "size", "feature": "body", "entity": ["body_length"], "measure": "linear", "nominal": 127, "units": "mm", "tol": "title block X.X"},
+      {"id": "width", "kind": "size", "feature": "body", "entity": ["body_width"], "measure": "linear", "nominal": 76.2, "units": "mm", "tol": "title block X.X"},
+      {"id": "thickness", "kind": "size", "feature": "body", "entity": ["body_thickness"], "measure": "linear", "nominal": 9.525, "units": "mm", "tol": "title block X.XX"},
+      {"id": "A_dia", "kind": "size", "feature": "hole_A", "entity": ["hole_A"], "measure": "diameter", "nominal": 6, "units": "mm", "tol": "+0.012/-0"},
+      {"id": "B_dia", "kind": "size", "feature": "hole_B", "entity": ["hole_B"], "measure": "diameter", "nominal": 6, "units": "mm", "tol": "+0.012/-0"},
+      {"id": "A_x", "kind": "location", "feature": "hole_A", "entity": ["hole_A"], "datum": "B", "axis": "x", "nominal": 19.05, "units": "mm", "tol": "position 0.1"},
+      {"id": "A_y", "kind": "location", "feature": "hole_A", "entity": ["hole_A"], "datum": "C", "axis": "y", "nominal": 38.1, "units": "mm", "tol": "position 0.1", "note": "38.1 is mid-width: the same distance from the back edge, which is not datum C"},
+      {"id": "B_x", "kind": "location", "feature": "hole_B", "entity": ["hole_B"], "datum": "B", "axis": "x", "nominal": 44.45, "units": "mm", "tol": "position 0.1"},
+      {"id": "B_y", "kind": "location", "feature": "hole_B", "entity": ["hole_B"], "datum": "C", "axis": "y", "nominal": 19.05, "units": "mm", "tol": "position 0.1"},
+      {"id": "P_dia", "kind": "size", "feature": "pattern_P", "entity": ["P1", "P2", "P3", "P4"], "measure": "diameter", "nominal": 5, "units": "mm", "tol": "title block X.X"},
+      {"id": "P_count", "kind": "count", "feature": "pattern_P", "entity": ["P1", "P2", "P3", "P4"], "nominal": 4},
+      {"id": "P1_x", "kind": "location", "feature": "pattern_P", "entity": ["P1"], "datum": "B", "axis": "x", "nominal": 63.5, "units": "mm", "tol": "title block X.X"},
+      {"id": "P1_y", "kind": "location", "feature": "pattern_P", "entity": ["P1"], "datum": "C", "axis": "y", "nominal": 25.4, "units": "mm", "tol": "title block X.X"},
+      {"id": "P2_x", "kind": "location", "feature": "pattern_P", "entity": ["P2"], "datum": "B", "axis": "x", "nominal": 101.6, "units": "mm", "tol": "title block X.X"},
+      {"id": "P2_y", "kind": "location", "feature": "pattern_P", "entity": ["P2"], "datum": "C", "axis": "y", "nominal": 25.4, "units": "mm", "tol": "title block X.X"},
+      {"id": "P3_x", "kind": "location", "feature": "pattern_P", "entity": ["P3"], "datum": "B", "axis": "x", "nominal": 63.5, "units": "mm", "tol": "title block X.X"},
+      {"id": "P3_y", "kind": "location", "feature": "pattern_P", "entity": ["P3"], "datum": "C", "axis": "y", "nominal": 50.8, "units": "mm", "tol": "title block X.X"},
+      {"id": "P4_x", "kind": "location", "feature": "pattern_P", "entity": ["P4"], "datum": "B", "axis": "x", "nominal": 101.6, "units": "mm", "tol": "title block X.X"},
+      {"id": "P4_y", "kind": "location", "feature": "pattern_P", "entity": ["P4"], "datum": "C", "axis": "y", "nominal": 50.8, "units": "mm", "tol": "title block X.X"},
+      {"id": "notch_w", "kind": "size", "feature": "notch", "entity": ["notch_w"], "measure": "linear", "nominal": 19.05, "units": "mm", "tol": "title block X.X"},
+      {"id": "notch_d", "kind": "size", "feature": "notch", "entity": ["notch_d"], "measure": "linear", "nominal": 12.7, "units": "mm", "tol": "title block X.X"}
+    ],
+    "not_applicable": ["G1", "G2", "G3", "G4", "G5", "G6", "G7", "G8", "G9"]
+  }
+}

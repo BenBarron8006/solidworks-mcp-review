@@ -1,0 +1,170 @@
+{
+ "schema": "solidworks-mcp/replay@1",
+ "boundary": "checker",
+ "provenance": {
+  "origin": "synthetic",
+  "repo_commit": "ef2907c",
+  "operation": "benchmark.scoring.score_part (identity requirements)",
+  "options": {
+   "display_units": "mm",
+   "scheme": "dims"
+  },
+  "solidworks": {
+   "version": null,
+   "service_pack": null
+  },
+  "notes": "SYNTHETIC: hand-built plate observations (tests/offline/plate_obs.py), minimized to holes A and B. Not captured from SolidWorks. Defect: D-A-DIA attached to hole_B; value, units and display unchanged."
+ },
+ "inputs": {
+  "check": {
+   "score": 100.0,
+   "issues": [],
+   "reminders": [],
+   "counts": {},
+   "final": true,
+   "checks_skipped": []
+  },
+  "observations": {
+   "drawing": {
+    "id": "DRW-PLATE",
+    "units": "mm",
+    "display_units": "mm",
+    "sheet": "SHEET-1"
+   },
+   "views": [
+    {
+     "id": "V-TOP",
+     "orientation": "top",
+     "scale": 1.0,
+     "configuration": "LONG"
+    },
+    {
+     "id": "V-FRONT",
+     "orientation": "front",
+     "scale": 1.0,
+     "configuration": "LONG"
+    }
+   ],
+   "model": {
+    "configuration": "LONG",
+    "units": "mm",
+    "features": [
+     {
+      "id": "hole_A",
+      "type": "hole",
+      "diameter": 6.0,
+      "center": [
+       19.05,
+       38.1,
+       9.525
+      ],
+      "axis": [
+       0,
+       0,
+       1
+      ]
+     },
+     {
+      "id": "hole_B",
+      "type": "hole",
+      "diameter": 6.0,
+      "center": [
+       44.45,
+       19.05,
+       9.525
+      ],
+      "axis": [
+       0,
+       0,
+       1
+      ]
+     }
+    ]
+   },
+   "annotations": [
+    {
+     "id": "D-A-DIA",
+     "kind": "diameter",
+     "view": "V-TOP",
+     "attached": [
+      "hole_B"
+     ],
+     "attach_state": "ok",
+     "value_raw": 0.006,
+     "raw_units": "m",
+     "display": "Ø6"
+    },
+    {
+     "id": "D-A-X",
+     "kind": "linear",
+     "view": "V-TOP",
+     "attached": [
+      "hole_A",
+      "edge_left"
+     ],
+     "attach_state": "ok",
+     "value_raw": 0.01905,
+     "raw_units": "m",
+     "display": "19.05"
+    },
+    {
+     "id": "D-A-Y",
+     "kind": "linear",
+     "view": "V-TOP",
+     "attached": [
+      "hole_A",
+      "edge_front"
+     ],
+     "attach_state": "ok",
+     "value_raw": 0.0381,
+     "raw_units": "m",
+     "display": "38.1"
+    },
+    {
+     "id": "D-B-DIA",
+     "kind": "diameter",
+     "view": "V-TOP",
+     "attached": [
+      "hole_B"
+     ],
+     "attach_state": "ok",
+     "value_raw": 0.006,
+     "raw_units": "m",
+     "display": "Ø6"
+    },
+    {
+     "id": "D-B-X",
+     "kind": "linear",
+     "view": "V-TOP",
+     "attached": [
+      "hole_B",
+      "edge_left"
+     ],
+     "attach_state": "ok",
+     "value_raw": 0.04445,
+     "raw_units": "m",
+     "display": "44.45"
+    },
+    {
+     "id": "D-B-Y",
+     "kind": "linear",
+     "view": "V-TOP",
+     "attached": [
+      "hole_B",
+      "edge_front"
+     ],
+     "attach_state": "ok",
+     "value_raw": 0.01905,
+     "raw_units": "m",
+     "display": "19.05"
+    }
+   ],
+   "tables": []
+  }
+ },
+ "historical_output": {
+  "note": "what a value-only scorer reported for this drawing (diagnosis only, never the answer)",
+  "A_dia": "met",
+  "B_dia": "met"
+ }
+}

@@ -1,0 +1,9 @@
+# Offline test / CI dependencies (no SolidWorks, no pywin32; tests/offline/conftest.py stubs the
+# Windows-only modules). mcp is held below 2.0: mcp 2.x removed Server.list_tools()/call_tool()
+# decorators that solidworks_mcp/server.py uses.
+mcp>=1.0.0,<2
+python-dotenv>=1.0.0
+numpy>=1.24
+Pillow>=10.0
+pytest>=8
+ruff>=0.6

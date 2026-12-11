@@ -1,0 +1,61 @@
+{
+  "id": "t1_10_turned_pin_thread",
+  "tier": 1,
+  "title": "Turned pin with groove and thread",
+  "description": "Stainless pin: 12 mm body 50 long with a DIN 471 groove (11.5 mm, 1.1 wide) 5 mm from the head end; 8 mm stub 18 long threaded M8x1.25 for 15 mm; 1 x 45 chamfer on the thread end, 0.5 x 45 on the head.",
+  "spec": {
+    "schema": "solidworks-mcp/part-spec@1",
+    "name": "t1_10_turned_pin_thread",
+    "description": "Stainless pin: 12 mm body 50 long with a DIN 471 groove (11.5 mm, 1.1 wide) 5 mm from the head end; 8 mm stub 18 long threaded M8x1.25 for 15 mm; 1 x 45 chamfer on the thread end, 0.5 x 45 on the head.",
+    "units": "mm",
+    "datum": "origin",
+    "tolerance": {"linear": 0.1, "position": 0.2, "angular": 0.5},
+    "material": {"name": "AISI 303", "aliases": ["303 Stainless Steel"]},
+    "envelope": {"size": [68, 12, 12], "outer_diameter": 12},
+    "features": [
+      {"id": "BODY", "type": "step", "diameter": 12, "length": 50, "axis": "x"},
+      {"id": "STUB", "type": "step", "diameter": 8, "length": 18, "axis": "x"},
+      {
+        "id": "T1",
+        "type": "thread",
+        "designation": "M8x1.25",
+        "depth": 15,
+        "internal": false,
+        "on": "STUB",
+        "class": "6g"
+      },
+      {"id": "CH1", "type": "chamfer", "size": 1, "angle": 45, "count": 1, "note": "thread end"},
+      {"id": "CH2", "type": "chamfer", "size": 0.5, "angle": 45, "count": 1, "note": "head end"}
+    ]
+  },
+  "build": {
+    "origin": "Axis along model X, origin at the centre of the left end face (spec datum origin). Drawing datums: A = the axis, B = the left end face.",
+    "extra_features": [
+      {
+        "id": "GR",
+        "type": "groove",
+        "on": "BODY",
+        "diameter": 11.5,
+        "width": 1.1,
+        "from_left": 5,
+        "tol": {"diameter": {"plus": 0, "minus": 0.11}, "width": {"plus": 0.14, "minus": 0}}
+      }
+    ]
+  },
+  "expected": {
+    "dimensions": [
+      {"id": "body_d", "value": 12, "kind": "diameter", "role": "size", "feature": "BODY"},
+      {"id": "body_len", "value": 50, "kind": "linear", "role": "size", "feature": "BODY"},
+      {"id": "stub_len", "value": 18, "kind": "linear", "role": "size", "feature": "STUB"},
+      {"id": "overall", "value": 68, "kind": "linear", "role": "size", "feature": "BODY"},
+      {"id": "groove_d", "value": 11.5, "kind": "diameter", "role": "size", "feature": "GR"},
+      {"id": "groove_w", "value": 1.1, "kind": "linear", "role": "size", "feature": "GR"},
+      {"id": "groove_x", "value": 5, "kind": "linear", "role": "location", "feature": "GR", "datum": "B"}
+    ],
+    "views": {"min": 2, "required": [{"type": "front"}]},
+    "notes": [{"text": "BREAK ALL SHARP EDGES", "regex": "BREAK (ALL )?SHARP EDGES|DEBURR", "rule": "N3"}],
+    "callouts": [{"id": "thread", "feature": "T1", "rule": "D20", "regex": "M8\\s*[xX×]\\s*1\\.25", "shows": "M8x1.25-6g"}],
+    "not_applicable": ["G1", "G2", "G3", "G4", "G5", "G6", "G7", "G8", "G9"],
+    "hole_count": 0
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "schema": "solidworks-mcp/replay-expected@1",
+  "_comment": "SYNTHETIC expected outcome for the adapter replay, written from the plate's datum scheme, not from any adapter output.",
+  "derived_from": "plate datum scheme: hole table origin at the B/C corner (left edge, front edge); every hole of the plate must either get a row or be reported as not selected",
+  "fixtures": {
+    "plate_hole_table.selection.json": {
+      "first_selection": {"one_of": ["edge_left", "edge_front"], "append": false},
+      "never_selected": ["edge_right", "edge_back"],
+      "selection_failed_reported": [[101.6, 50.8, 9.525]]
+    }
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "id": "t2_07_ribbed_bracket",
+  "tier": 2,
+  "title": "Ribbed bracket",
+  "description": "Aluminium angle bracket: 100 x 60 x 10 base, 10 mm back wall 60 high, two 8 mm triangular ribs (40 x 40) centred at X 20 and 80, two 9 mm holes in the base at X 35 and 65, Y 25.",
+  "spec": {
+    "schema": "solidworks-mcp/part-spec@1",
+    "name": "t2_07_ribbed_bracket",
+    "description": "Aluminium angle bracket: 100 x 60 x 10 base, 10 mm back wall 60 high, two 8 mm triangular ribs (40 x 40) centred at X 20 and 80, two 9 mm holes in the base at X 35 and 65, Y 25.",
+    "units": "mm",
+    "datum": "bbox_min",
+    "tolerance": {"linear": 0.2, "position": 0.4, "angular": 0.5},
+    "material": "6061-T6 (SS)",
+    "envelope": {"size": [100, 60, 60]},
+    "features": [
+      {
+        "id": "H1",
+        "type": "hole",
+        "diameter": 9,
+        "depth": "thru",
+        "axis": "z",
+        "positions": [[35, 25], [65, 25]]
+      }
+    ]
+  },
+  "build": {
+    "origin": "Model origin at the lower-left-front corner (spec datum bbox_min); X right, Y back, Z up. Drawing datums: A = bottom face (Z=0), B = left face (X=0), C = front face (Y=0).",
+    "extra_features": [
+      {"id": "base", "type": "block", "size": [100, 60, 10]},
+      {"id": "wall", "type": "block", "size": [100, 10, 60], "at": [0, 50, 0]},
+      {
+        "id": "RIB",
+        "type": "rib",
+        "thickness": 8,
+        "leg_y": 40,
+        "leg_z": 40,
+        "centers_x": [20, 80],
+        "between": ["base top", "wall front"]
+      }
+    ]
+  },
+  "expected": {
+    "dimensions": [
+      {"id": "length", "value": 100, "kind": "linear", "role": "size", "feature": "base"},
+      {"id": "depth", "value": 60, "kind": "linear", "role": "size", "feature": "base"},
+      {"id": "base_t", "value": 10, "kind": "linear", "role": "size", "feature": "base"},
+      {"id": "wall_t", "value": 10, "kind": "linear", "role": "size", "feature": "wall"},
+      {"id": "height", "value": 60, "kind": "linear", "role": "size", "feature": "wall"},
+      {"id": "rib_t", "value": 8, "kind": "linear", "role": "size", "feature": "RIB", "count": 2},
+      {"id": "rib_leg", "value": 40, "kind": "linear", "role": "size", "feature": "RIB"},
+      {
+        "id": "rib_x",
+        "value": 20,
+        "kind": "linear",
+        "role": "location",
+        "feature": "RIB",
+        "datum": "B",
+        "alt_values": [60]
+      },
+      {"id": "hole_d", "value": 9, "kind": "diameter", "role": "size", "feature": "H1", "count": 2},
+      {
+        "id": "hole_x",
+        "value": 35,
+        "kind": "linear",
+        "role": "location",
+        "feature": "H1",
+        "datum": "B",
+        "alt_values": [30]
+      },
+      {"id": "hole_y", "value": 25, "kind": "linear", "role": "location", "feature": "H1", "datum": "C"}
+    ],
+    "views": {
+      "min": 3,
+      "required": [
+        {"type": "front"},
+        {"type": "right"},
+        {"type": "section", "why": "rib cut lengthwise, left unhatched (V6)"}
+      ]
+    },
+    "notes": [{"text": "BREAK ALL SHARP EDGES", "regex": "BREAK (ALL )?SHARP EDGES|DEBURR", "rule": "N3"}],
+    "not_applicable": ["G1", "G2", "G3", "G4", "G5", "G6", "G7", "G8", "G9"],
+    "hole_count": 2
+  }
+}

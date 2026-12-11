@@ -1,0 +1,84 @@
+{
+  "id": "t2_02_gear_blank",
+  "tier": 2,
+  "title": "Gear blank",
+  "description": "Steel gear blank: 100 mm h8 OD, 20 mm face, 50 mm hub projecting 15 mm, 25 mm H7 bore with an 8 mm JS9 keyway (28.3 over bore and keyway). 1 x 45 chamfers on both OD edges.",
+  "spec": {
+    "schema": "solidworks-mcp/part-spec@1",
+    "name": "t2_02_gear_blank",
+    "description": "Steel gear blank: 100 mm h8 OD, 20 mm face, 50 mm hub projecting 15 mm, 25 mm H7 bore with an 8 mm JS9 keyway (28.3 over bore and keyway). 1 x 45 chamfers on both OD edges.",
+    "units": "mm",
+    "datum": "origin",
+    "tolerance": {"linear": 0.1, "position": 0.2, "angular": 0.5},
+    "material": "AISI 4140 Steel, normalized",
+    "envelope": {"size": [100, 100, 35], "outer_diameter": 100},
+    "features": [
+      {
+        "id": "RIM",
+        "type": "step",
+        "diameter": 100,
+        "length": 20,
+        "axis": "z",
+        "tol": {"plus": 0, "minus": 0.054},
+        "note": "h8"
+      },
+      {"id": "HUB", "type": "step", "diameter": 50, "length": 15, "axis": "z"},
+      {
+        "id": "BORE",
+        "type": "hole",
+        "diameter": 25,
+        "depth": "thru",
+        "axis": "z",
+        "positions": [[0, 0]],
+        "tol": {"plus": 0.021, "minus": 0},
+        "note": "H7"
+      },
+      {"id": "CH", "type": "chamfer", "size": 1, "angle": 45, "count": 2}
+    ]
+  },
+  "build": {
+    "origin": "Axis along model Z, origin at the centre of the rim's bottom face (spec datum origin). Drawing datums: A = rim bottom face, B = bore axis.",
+    "extra_features": [
+      {
+        "id": "KW",
+        "type": "bore_keyway",
+        "on": "BORE",
+        "width": 8,
+        "over_bore": 28.3,
+        "depth": "thru",
+        "tol": {"width": 0.018, "over_bore": {"plus": 0.2, "minus": 0}},
+        "note": "JS9"
+      }
+    ]
+  },
+  "expected": {
+    "dimensions": [
+      {
+        "id": "od",
+        "value": 100,
+        "kind": "diameter",
+        "role": "size",
+        "feature": "RIM",
+        "tol": {"plus": 0, "minus": 0.054}
+      },
+      {"id": "face", "value": 20, "kind": "linear", "role": "size", "feature": "RIM"},
+      {"id": "hub_d", "value": 50, "kind": "diameter", "role": "size", "feature": "HUB"},
+      {"id": "hub_len", "value": 15, "kind": "linear", "role": "size", "feature": "HUB", "alt_values": [35]},
+      {
+        "id": "bore",
+        "value": 25,
+        "kind": "diameter",
+        "role": "size",
+        "feature": "BORE",
+        "tol": {"plus": 0.021, "minus": 0}
+      },
+      {"id": "key_w", "value": 8, "kind": "linear", "role": "size", "feature": "KW"},
+      {"id": "key_t", "value": 28.3, "kind": "linear", "role": "size", "feature": "KW"},
+      {"id": "chamfer", "value": 1, "kind": "chamfer", "role": "size", "feature": "CH", "count": 2}
+    ],
+    "views": {"min": 2, "required": [{"type": "front"}, {"type": "section", "why": "hub and bore profile"}]},
+    "notes": [{"text": "BREAK ALL SHARP EDGES", "regex": "BREAK (ALL )?SHARP EDGES|DEBURR", "rule": "N3"}],
+    "not_applicable": ["G1", "G2", "G3", "G4", "G5", "G6", "G7", "G8", "G9"],
+    "hole_count": 1
+  }
+}

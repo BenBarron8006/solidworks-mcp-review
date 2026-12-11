@@ -1,0 +1,27 @@
+__pycache__/
+*.pyc
+*.pyo
+*.log
+*.rar
+config.local.json
+solidworks_mcp.log
+.env
+dist/
+build/
+*.egg-info/
+
+# ---- local working files (not part of the project) ----
+captures/
+test_output/
+weldment_profiles/
+fasteners/library/
+fasteners/generated/
+fasteners/*.SLDPRT
+fasteners/mcmaster/*.SLDPRT
+*.bak
+~$*
+scripts/wire_*.py
+scripts/patch_*.py
+scripts/history/
+scripts/current_script.vbs
+reference-parts/

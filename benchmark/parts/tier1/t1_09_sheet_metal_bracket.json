@@ -1,0 +1,86 @@
+{
+  "id": "t1_09_sheet_metal_bracket",
+  "tier": 1,
+  "title": "Bent sheet metal bracket with flat pattern",
+  "description": "2 mm 5052 sheet bent to an L: 60 mm base, 40 mm upright (outside sizes), 40 mm wide, R2 inside bend, K-factor 0.44. Two 6.5 mm holes in the base, one 8 mm hole in the upright. The drawing shows the flat pattern.",
+  "spec": {
+    "schema": "solidworks-mcp/part-spec@1",
+    "name": "t1_09_sheet_metal_bracket",
+    "description": "2 mm 5052 sheet bent to an L: 60 mm base, 40 mm upright (outside sizes), 40 mm wide, R2 inside bend, K-factor 0.44. Two 6.5 mm holes in the base, one 8 mm hole in the upright. The drawing shows the flat pattern.",
+    "units": "mm",
+    "datum": "bbox_min",
+    "tolerance": {"linear": 0.2, "position": 0.4, "angular": 0.5},
+    "material": {"name": "5052-H32", "aliases": ["5052-H34", "Aluminum 5052"]},
+    "envelope": {"size": [60, 40, 40]},
+    "features": [
+      {
+        "id": "H1",
+        "type": "hole",
+        "diameter": 6.5,
+        "depth": "thru",
+        "axis": "z",
+        "positions": [[35, 10], [35, 30]]
+      },
+      {"id": "H2", "type": "hole", "diameter": 8, "depth": "thru", "axis": "x", "positions": [[20, 25]]},
+      {"id": "BEND", "type": "fillet", "radius": 2, "count": 1, "note": "inside bend radius"}
+    ]
+  },
+  "build": {
+    "origin": "Model origin at the outside corner of the bend (spec datum bbox_min); X along the base, Z up the upright. Drawing datums: A = base underside, B = upright outside face, C = front edge.",
+    "extra_features": [
+      {
+        "id": "body",
+        "type": "sheet_metal",
+        "thickness": 2,
+        "bend_radius": 2,
+        "k_factor": 0.44,
+        "base_flange": {"length_x": 60, "width_y": 40},
+        "edge_flange": {"edge": "X=0", "height_z": 40, "angle_deg": 90},
+        "flat_length": 96.52
+      }
+    ]
+  },
+  "expected": {
+    "dimensions": [
+      {"id": "base_len", "value": 60, "kind": "linear", "role": "size", "feature": "body"},
+      {"id": "width", "value": 40, "kind": "linear", "role": "size", "feature": "body"},
+      {"id": "height", "value": 40, "kind": "linear", "role": "size", "feature": "body"},
+      {"id": "t", "value": 2, "kind": "linear", "role": "size", "feature": "body"},
+      {"id": "bend_r", "value": 2, "kind": "radius", "role": "size", "feature": "BEND"},
+      {
+        "id": "flat_len",
+        "value": 96.52,
+        "kind": "linear",
+        "role": "size",
+        "feature": "body",
+        "view": "flat_pattern",
+        "note": "flat pattern length at K 0.44"
+      },
+      {"id": "hole_d", "value": 6.5, "kind": "diameter", "role": "size", "feature": "H1", "count": 2},
+      {"id": "hole_x", "value": 35, "kind": "linear", "role": "location", "feature": "H1", "datum": "B"},
+      {
+        "id": "hole_y2",
+        "value": 30,
+        "kind": "linear",
+        "role": "location",
+        "feature": "H1",
+        "datum": "C",
+        "alt_values": [20]
+      },
+      {"id": "up_d", "value": 8, "kind": "diameter", "role": "size", "feature": "H2"},
+      {"id": "up_z", "value": 25, "kind": "linear", "role": "location", "feature": "H2", "datum": "A"}
+    ],
+    "views": {
+      "min": 3,
+      "required": [
+        {"type": "front"},
+        {"type": "top"},
+        {"type": "flat_pattern", "why": "blank size and hole positions before bending"}
+      ]
+    },
+    "notes": [],
+    "callouts": [{"id": "bend", "feature": "BEND", "rule": "D2", "regex": "(BEND|UP|DOWN).*90", "shows": "UP 90° R2"}],
+    "not_applicable": ["G1", "G2", "G3", "G4", "G5", "G6", "G7", "G8", "G9"],
+    "hole_count": 3
+  }
+}

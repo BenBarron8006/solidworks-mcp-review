@@ -1,0 +1,85 @@
+{
+  "id": "t2_04_slotted_motor_mount",
+  "tier": 2,
+  "title": "Slotted motor mount",
+  "description": "8 mm plate 120 x 100 for a NEMA 23 motor: centred 40 mm wide oblong opening 50 long (10 mm travel), four 5.5 mm slots 15.5 long on the 47.14 mm square, four 6.6 mm mounting holes 10 mm in from the corners. Slots run along X.",
+  "spec": {
+    "schema": "solidworks-mcp/part-spec@1",
+    "name": "t2_04_slotted_motor_mount",
+    "description": "8 mm plate 120 x 100 for a NEMA 23 motor: centred 40 mm wide oblong opening 50 long (10 mm travel), four 5.5 mm slots 15.5 long on the 47.14 mm square, four 6.6 mm mounting holes 10 mm in from the corners. Slots run along X.",
+    "units": "mm",
+    "datum": "bbox_min",
+    "tolerance": {"linear": 0.2, "position": 0.4, "angular": 0.5},
+    "material": "6061-T6 (SS)",
+    "envelope": {"size": [120, 100, 8]},
+    "features": [
+      {
+        "id": "CS",
+        "type": "slot",
+        "width": 40,
+        "length": 50,
+        "depth": "thru",
+        "axis": "z",
+        "positions": [[60, 50]]
+      },
+      {
+        "id": "MS",
+        "type": "slot",
+        "width": 5.5,
+        "length": 15.5,
+        "depth": "thru",
+        "axis": "z",
+        "positions": [[36.43, 26.43], [83.57, 26.43], [36.43, 73.57], [83.57, 73.57]]
+      },
+      {
+        "id": "MH",
+        "type": "hole",
+        "diameter": 6.6,
+        "depth": "thru",
+        "axis": "z",
+        "positions": [[10, 10], [110, 10], [10, 90], [110, 90]]
+      }
+    ]
+  },
+  "build": {
+    "origin": "Model origin at the lower-left-front corner (spec datum bbox_min); X right, Y back, Z up. Drawing datums: A = bottom face (Z=0), B = left face (X=0), C = front face (Y=0).",
+    "extra_features": [{"id": "body", "type": "block", "size": [120, 100, 8]}]
+  },
+  "expected": {
+    "dimensions": [
+      {"id": "length", "value": 120, "kind": "linear", "role": "size", "feature": "body"},
+      {"id": "width", "value": 100, "kind": "linear", "role": "size", "feature": "body"},
+      {"id": "thickness", "value": 8, "kind": "linear", "role": "size", "feature": "body"},
+      {"id": "centre_w", "value": 40, "kind": "linear", "role": "size", "feature": "CS"},
+      {"id": "centre_len", "value": 50, "kind": "linear", "role": "size", "feature": "CS", "alt_values": [10]},
+      {"id": "slot_w", "value": 5.5, "kind": "linear", "role": "size", "feature": "MS", "count": 4},
+      {"id": "slot_len", "value": 15.5, "kind": "linear", "role": "size", "feature": "MS", "alt_values": [10]},
+      {"id": "slot_pitch", "value": 47.14, "kind": "linear", "role": "location", "feature": "MS", "datum": "CS"},
+      {"id": "centre_x", "value": 60, "kind": "linear", "role": "location", "feature": "CS", "datum": "B"},
+      {"id": "centre_y", "value": 50, "kind": "linear", "role": "location", "feature": "CS", "datum": "C"},
+      {"id": "mount_d", "value": 6.6, "kind": "diameter", "role": "size", "feature": "MH", "count": 4},
+      {
+        "id": "mount_x2",
+        "value": 110,
+        "kind": "linear",
+        "role": "location",
+        "feature": "MH",
+        "datum": "B",
+        "alt_values": [100]
+      },
+      {
+        "id": "mount_y2",
+        "value": 90,
+        "kind": "linear",
+        "role": "location",
+        "feature": "MH",
+        "datum": "C",
+        "alt_values": [80]
+      }
+    ],
+    "views": {"min": 2, "required": [{"type": "front"}, {"type": "top"}]},
+    "notes": [{"text": "BREAK ALL SHARP EDGES", "regex": "BREAK (ALL )?SHARP EDGES|DEBURR", "rule": "N3"}],
+    "not_applicable": ["G1", "G2", "G3", "G4", "G5", "G6", "G7", "G8", "G9"],
+    "hole_count": 4
+  }
+}

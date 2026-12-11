@@ -1,0 +1,68 @@
+{
+  "id": "t1_05_bushing",
+  "tier": 1,
+  "title": "Plain bushing",
+  "description": "Bronze bushing 40 mm long, 32 mm r6 outside (+0.050/+0.034), 25 mm H7 bore, 0.5 x 45 deg chamfers on all four edges.",
+  "spec": {
+    "schema": "solidworks-mcp/part-spec@1",
+    "name": "t1_05_bushing",
+    "description": "Bronze bushing 40 mm long, 32 mm r6 outside (+0.050/+0.034), 25 mm H7 bore, 0.5 x 45 deg chamfers on all four edges.",
+    "units": "mm",
+    "datum": "origin",
+    "tolerance": {"linear": 0.1, "position": 0.2, "angular": 0.5},
+    "material": {"name": "C93200 Bearing Bronze", "aliases": ["SAE 660 bronze", "Bronze"]},
+    "envelope": {"size": [40, 32, 32], "outer_diameter": 32},
+    "features": [
+      {
+        "id": "OD",
+        "type": "step",
+        "diameter": 32,
+        "length": 40,
+        "axis": "x",
+        "tol": {"plus": 0.05, "minus": 0},
+        "note": "r6 = +0.050/+0.034; the schema has no two-sided positive band, so the lower limit is checked on the drawing"
+      },
+      {
+        "id": "ID",
+        "type": "hole",
+        "diameter": 25,
+        "depth": "thru",
+        "axis": "x",
+        "positions": [[0, 0]],
+        "tol": {"plus": 0.021, "minus": 0},
+        "note": "H7"
+      },
+      {"id": "CH", "type": "chamfer", "size": 0.5, "angle": 45, "count": 4}
+    ]
+  },
+  "build": {
+    "origin": "Axis along model X, origin at the centre of the left end face (spec datum origin). Drawing datums: A = the axis, B = the left end face.",
+    "extra_features": [{"id": "body", "type": "revolve", "axis": "x"}]
+  },
+  "expected": {
+    "dimensions": [
+      {
+        "id": "od",
+        "value": 32,
+        "kind": "diameter",
+        "role": "size",
+        "feature": "OD",
+        "tol": {"upper": 0.05, "lower": 0.034}
+      },
+      {
+        "id": "id",
+        "value": 25,
+        "kind": "diameter",
+        "role": "size",
+        "feature": "ID",
+        "tol": {"plus": 0.021, "minus": 0}
+      },
+      {"id": "length", "value": 40, "kind": "linear", "role": "size", "feature": "OD"},
+      {"id": "chamfer", "value": 0.5, "kind": "chamfer", "role": "size", "feature": "CH", "count": 4}
+    ],
+    "views": {"min": 2, "required": [{"type": "section", "why": "bore and inside chamfers"}]},
+    "notes": [{"text": "BREAK ALL SHARP EDGES", "regex": "BREAK (ALL )?SHARP EDGES|DEBURR", "rule": "N3"}],
+    "not_applicable": ["G1", "G2", "G3", "G4", "G5", "G6", "G7", "G8", "G9"],
+    "hole_count": 0
+  }
+}

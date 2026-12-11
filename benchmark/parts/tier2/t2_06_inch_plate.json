@@ -1,0 +1,107 @@
+{
+  "id": "t2_06_inch_plate",
+  "tier": 2,
+  "title": "All-inch plate",
+  "description": "4.000 x 3.000 x .500 in aluminium plate: four .257 holes .500 in from the edges, a centred 1.000 +.002/-.000 bore, two #10-32 UNF-2B holes .38 deep at X 2.000, Y .750 and 2.250.",
+  "spec": {
+    "schema": "solidworks-mcp/part-spec@1",
+    "name": "t2_06_inch_plate",
+    "description": "4.000 x 3.000 x .500 in aluminium plate: four .257 holes .500 in from the edges, a centred 1.000 +.002/-.000 bore, two #10-32 UNF-2B holes .38 deep at X 2.000, Y .750 and 2.250.",
+    "units": "inch",
+    "datum": "bbox_min",
+    "tolerance": {"linear": 0.005, "position": 0.01, "angular": 0.5},
+    "material": "6061-T6 (SS)",
+    "envelope": {"size": [4.0, 3.0, 0.5]},
+    "features": [
+      {
+        "id": "H1",
+        "type": "hole",
+        "diameter": 0.257,
+        "depth": "thru",
+        "axis": "z",
+        "positions": [[0.5, 0.5], [3.5, 0.5], [0.5, 2.5], [3.5, 2.5]]
+      },
+      {
+        "id": "BORE",
+        "type": "hole",
+        "diameter": 1.0,
+        "depth": "thru",
+        "axis": "z",
+        "positions": [[2.0, 1.5]],
+        "tol": {"plus": 0.002, "minus": 0}
+      },
+      {
+        "id": "H2",
+        "type": "hole",
+        "diameter": 0.159,
+        "depth": 0.5,
+        "axis": "z",
+        "positions": [[2.0, 0.75], [2.0, 2.25]],
+        "note": "#21 drill"
+      },
+      {"id": "T1", "type": "thread", "designation": "#10-32 UNF", "depth": 0.38, "on": "H2", "class": "2B"}
+    ]
+  },
+  "build": {
+    "origin": "Model origin at the lower-left-front corner (spec datum bbox_min); X right, Y back, Z up. Drawing datums: A = bottom face (Z=0), B = left face (X=0), C = front face (Y=0).",
+    "extra_features": [{"id": "body", "type": "block", "size": [4.0, 3.0, 0.5]}]
+  },
+  "expected": {
+    "dimensions": [
+      {"id": "length", "value": 4.0, "kind": "linear", "role": "size", "feature": "body"},
+      {"id": "width", "value": 3.0, "kind": "linear", "role": "size", "feature": "body"},
+      {"id": "thickness", "value": 0.5, "kind": "linear", "role": "size", "feature": "body"},
+      {"id": "hole_d", "value": 0.257, "kind": "diameter", "role": "size", "feature": "H1", "count": 4},
+      {
+        "id": "hole_x2",
+        "value": 3.5,
+        "kind": "linear",
+        "role": "location",
+        "feature": "H1",
+        "datum": "B",
+        "alt_values": [3.0]
+      },
+      {
+        "id": "hole_y2",
+        "value": 2.5,
+        "kind": "linear",
+        "role": "location",
+        "feature": "H1",
+        "datum": "C",
+        "alt_values": [2.0]
+      },
+      {
+        "id": "bore_d",
+        "value": 1.0,
+        "kind": "diameter",
+        "role": "size",
+        "feature": "BORE",
+        "tol": {"plus": 0.002, "minus": 0}
+      },
+      {"id": "bore_x", "value": 2.0, "kind": "linear", "role": "location", "feature": "BORE", "datum": "B"},
+      {"id": "bore_y", "value": 1.5, "kind": "linear", "role": "location", "feature": "BORE", "datum": "C"},
+      {
+        "id": "tap_y2",
+        "value": 2.25,
+        "kind": "linear",
+        "role": "location",
+        "feature": "H2",
+        "datum": "C",
+        "alt_values": [1.5]
+      }
+    ],
+    "views": {"min": 2, "required": [{"type": "front"}, {"type": "top"}]},
+    "notes": [{"text": "BREAK ALL SHARP EDGES", "regex": "BREAK (ALL )?SHARP EDGES|DEBURR", "rule": "N3"}],
+    "callouts": [
+      {
+        "id": "taps",
+        "feature": "T1",
+        "rule": "D20",
+        "regex": "#?10\\s*-\\s*32\\s*UNF",
+        "shows": "2X #10-32 UNF-2B ↧ .38"
+      }
+    ],
+    "not_applicable": ["G1", "G2", "G3", "G4", "G5", "G6", "G7", "G8", "G9"],
+    "hole_count": 7
+  }
+}

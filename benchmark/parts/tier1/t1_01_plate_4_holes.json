@@ -1,0 +1,70 @@
+{
+  "id": "t1_01_plate_4_holes",
+  "tier": 1,
+  "title": "Plate with 4 through holes",
+  "description": "120 x 80 x 10 mm aluminium plate with four 6.6 mm clearance holes for M6, 10 mm in from each corner.",
+  "spec": {
+    "schema": "solidworks-mcp/part-spec@1",
+    "name": "t1_01_plate_4_holes",
+    "description": "120 x 80 x 10 mm aluminium plate with four 6.6 mm clearance holes for M6, 10 mm in from each corner.",
+    "units": "mm",
+    "datum": "bbox_min",
+    "tolerance": {"linear": 0.2, "position": 0.4, "angular": 0.5},
+    "material": "6061-T6 (SS)",
+    "envelope": {"size": [120, 80, 10]},
+    "features": [
+      {
+        "id": "H1",
+        "type": "hole",
+        "diameter": 6.6,
+        "depth": "thru",
+        "axis": "z",
+        "positions": [[10, 10], [110, 10], [10, 70], [110, 70]],
+        "tol": {"plus": 0.1, "minus": 0}
+      }
+    ]
+  },
+  "build": {
+    "origin": "Model origin at the lower-left-front corner (spec datum bbox_min); X right, Y back, Z up. Drawing datums: A = bottom face (Z=0), B = left face (X=0), C = front face (Y=0).",
+    "extra_features": [{"id": "body", "type": "block", "size": [120, 80, 10]}]
+  },
+  "expected": {
+    "dimensions": [
+      {"id": "length", "value": 120, "kind": "linear", "role": "size", "feature": "body"},
+      {"id": "width", "value": 80, "kind": "linear", "role": "size", "feature": "body"},
+      {"id": "thickness", "value": 10, "kind": "linear", "role": "size", "feature": "body"},
+      {"id": "hole_dia", "value": 6.6, "kind": "diameter", "role": "size", "feature": "H1", "count": 4},
+      {
+        "id": "hole_x1",
+        "value": 10,
+        "kind": "linear",
+        "role": "location",
+        "feature": "H1",
+        "datum": "B",
+        "alt_values": [100]
+      },
+      {
+        "id": "hole_x2",
+        "value": 110,
+        "kind": "linear",
+        "role": "location",
+        "feature": "H1",
+        "datum": "B",
+        "alt_values": [100]
+      },
+      {
+        "id": "hole_y2",
+        "value": 70,
+        "kind": "linear",
+        "role": "location",
+        "feature": "H1",
+        "datum": "C",
+        "alt_values": [60]
+      }
+    ],
+    "views": {"min": 2, "required": [{"type": "front"}, {"type": "top"}]},
+    "notes": [{"text": "BREAK ALL SHARP EDGES", "regex": "BREAK (ALL )?SHARP EDGES|DEBURR", "rule": "N3"}],
+    "not_applicable": ["G1", "G2", "G3", "G4", "G5", "G6", "G7", "G8", "G9"],
+    "hole_count": 4
+  }
+}

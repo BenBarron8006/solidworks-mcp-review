@@ -1,0 +1,74 @@
+{
+  "id": "t1_04_flange_bolt_circle",
+  "tier": 1,
+  "title": "Flange with bolt circle",
+  "description": "Aluminium flange: 120 mm disc 12 thick with a 60 mm hub standing 8 mm proud, 40 mm H7 bore through, six 9 mm holes equally spaced on a 95 mm bolt circle, first hole on +X.",
+  "spec": {
+    "schema": "solidworks-mcp/part-spec@1",
+    "name": "t1_04_flange_bolt_circle",
+    "description": "Aluminium flange: 120 mm disc 12 thick with a 60 mm hub standing 8 mm proud, 40 mm H7 bore through, six 9 mm holes equally spaced on a 95 mm bolt circle, first hole on +X.",
+    "units": "mm",
+    "datum": "bbox_min",
+    "tolerance": {"linear": 0.2, "position": 0.4, "angular": 0.5},
+    "material": "6061-T6 (SS)",
+    "envelope": {"size": [120, 120, 20], "outer_diameter": 120},
+    "features": [
+      {"id": "DISC", "type": "step", "diameter": 120, "length": 12, "axis": "z"},
+      {"id": "HUB", "type": "step", "diameter": 60, "length": 8, "axis": "z"},
+      {
+        "id": "BORE",
+        "type": "hole",
+        "diameter": 40,
+        "depth": "thru",
+        "axis": "z",
+        "positions": [[60, 60]],
+        "tol": {"plus": 0.025, "minus": 0},
+        "note": "H7"
+      },
+      {
+        "id": "BC",
+        "type": "hole",
+        "diameter": 9,
+        "depth": "thru",
+        "axis": "z",
+        "positions": [[107.5, 60.0], [83.75, 101.136], [36.25, 101.136], [12.5, 60.0], [36.25, 18.864], [83.75, 18.864]],
+        "bolt_circle": {"diameter": 95}
+      }
+    ]
+  },
+  "build": {
+    "origin": "Model origin at the lower-left-front corner (spec datum bbox_min); X right, Y back, Z up. Drawing datums: A = bottom face, B = bore axis.",
+    "extra_features": [{"id": "body", "type": "revolve", "axis": "z", "note": "disc on Z 0..12, hub on Z 12..20"}]
+  },
+  "expected": {
+    "dimensions": [
+      {"id": "od", "value": 120, "kind": "diameter", "role": "size", "feature": "DISC"},
+      {"id": "disc_t", "value": 12, "kind": "linear", "role": "size", "feature": "DISC"},
+      {"id": "hub_d", "value": 60, "kind": "diameter", "role": "size", "feature": "HUB"},
+      {"id": "hub_h", "value": 8, "kind": "linear", "role": "size", "feature": "HUB", "alt_values": [20]},
+      {
+        "id": "bore",
+        "value": 40,
+        "kind": "diameter",
+        "role": "size",
+        "feature": "BORE",
+        "tol": {"plus": 0.025, "minus": 0}
+      },
+      {"id": "bolt_d", "value": 9, "kind": "diameter", "role": "size", "feature": "BC", "count": 6},
+      {"id": "pcd", "value": 95, "kind": "diameter", "role": "location", "feature": "BC"}
+    ],
+    "views": {"min": 2, "required": [{"type": "front"}]},
+    "notes": [{"text": "BREAK ALL SHARP EDGES", "regex": "BREAK (ALL )?SHARP EDGES|DEBURR", "rule": "N3"}],
+    "callouts": [
+      {
+        "id": "eq_sp",
+        "feature": "BC",
+        "rule": "D18",
+        "regex": "6\\s*X.*(EQ\\.?\\s*SP|EQUALLY)",
+        "shows": "6X Ø9 THRU EQ SP"
+      }
+    ],
+    "not_applicable": ["G1", "G2", "G3", "G4", "G5", "G6", "G7", "G8", "G9"],
+    "hole_count": 7
+  }
+}
